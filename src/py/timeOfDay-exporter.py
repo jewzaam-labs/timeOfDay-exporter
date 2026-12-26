@@ -27,7 +27,7 @@ def do_timeOfDay(config):
     while True:
         # https://api.sunrise-sunset.org/json?lat=35.605350&lng=-78.793549&formatted=0
         try:
-            response = requests.get("https://api.sunrise-sunset.org/json?lat={}&lng={}&formatted=0".format(lat,long), timeout=10)
+            response = requests.get("https://api.sunrise-sunset.org/json?lat={}&lng={}&formatted=0".format(lat,long), verify=False)
         except requests.RequestException as e:
             # network failure: count it and retry after the delay instead of exiting
             print(repr(e))

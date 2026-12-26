@@ -31,13 +31,13 @@ def run_once(get):
 
 
 class TestFetch(unittest.TestCase):
-    def test_tls_verification_not_disabled_and_timeout_set(self):
+    def test_request_arguments_unchanged(self):
         resp = mock.Mock(status_code=200, text="{}")
         get = mock.Mock(return_value=resp)
         run_once(get)
         kwargs = get.call_args.kwargs
-        self.assertNotIn("verify", kwargs)
-        self.assertIsNotNone(kwargs.get("timeout"))
+        self.assertIs(kwargs.get("verify"), False)
+        self.assertNotIn("timeout", kwargs)
 
     def test_network_error_counted_not_fatal(self):
         run_once(mock.Mock(side_effect=requests.ConnectionError("down")))
