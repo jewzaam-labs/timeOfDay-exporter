@@ -1,5 +1,4 @@
 import argparse
-from types import LambdaType
 import time
 import requests
 import json
@@ -27,14 +26,20 @@ def do_timeOfDay(config):
 
     while True:
         # https://api.sunrise-sunset.org/json?lat=35.605350&lng=-78.793549&formatted=0
-        response = requests.get("https://api.sunrise-sunset.org/json?lat={}&lng={}&formatted=0".format(lat,long), verify=False)
+        try:
+            response = requests.get("https://api.sunrise-sunset.org/json?lat={}&lng={}&formatted=0".format(lat,long), timeout=10)
+        except requests.RequestException as e:
+            # network failure: count it and retry after the delay instead of exiting
+            print(repr(e))
+            metrics_utility.inc("timeOfDay_error_total", global_labels)
+            time.sleep(config['refresh_delay_seconds'])
+            continue
 
         if response.status_code != 200 or response.text is None or response.text == '':
             metrics_utility.inc("timeOfDay_error_total")
         else:
-            data = json.loads(response.text)
-
             try:
+                data = json.loads(response.text)
                 begin_day=0
                 begin_night=0
                 if 'results' in data:
@@ -77,7 +82,7 @@ def do_timeOfDay(config):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Export logs as prometheus metrics.")
     parser.add_argument("--port", type=int, help="port to expose metrics on")
-    parser.add_argument("--config", type=str, help="configuraiton file")
+    parser.add_argument("--config", type=str, help="configuration file")
     
     args = parser.parse_args()
     
