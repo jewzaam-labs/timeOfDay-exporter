@@ -60,3 +60,15 @@ sudo systemctl enable timeOfDay-exporter.service
 
 ## Metrics 
 Check the metrics are exported on the port you specified.
+# Container image
+
+```shell
+make build-image   # docker or podman
+make push-image    # manual push: ghcr.io/jewzaam/timeofday-exporter:<IMAGE_TAG> and :latest
+```
+
+CI (`.github/workflows/image.yml`) publishes `ghcr.io/jewzaam/timeofday-exporter:<commit sha>` on every merge to main
+that touches the image inputs; pull requests only build. Deploy by the digest printed in the job summary
+(`Deploy ghcr.io/jewzaam/timeofday-exporter@sha256:...`), not by tag.
+
+Runs as uid 10001, exposes metrics on 8012, reads config from `/etc/timeofday-exporter/config.yaml` (mount it).
