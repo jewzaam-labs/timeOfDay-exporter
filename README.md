@@ -60,3 +60,11 @@ sudo systemctl enable timeOfDay-exporter.service
 
 ## Metrics 
 Check the metrics are exported on the port you specified.
+# Container image
+
+```shell
+make build-image   # docker or podman
+make push-image    # ghcr.io/jewzaam/timeofday-exporter:<IMAGE_TAG> and :latest
+```
+
+Runs as uid 10001, exposes metrics on 8012, reads config from `/etc/timeofday-exporter/config.yaml` (mount it).
