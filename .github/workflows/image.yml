@@ -39,6 +39,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/timeofday-exporter
     steps:
@@ -61,3 +63,15 @@ jobs:
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
       - name: Digest
         run: echo "Deploy ${IMAGE}@${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
+  # Opens or updates the setup-k3s PR that pins this digest (standards/build/gitops-image-bump.md).
+  bump:
+    needs: publish
+    uses: jewzaam-labs/standards/.github/workflows/gitops-image-bump.yml@2c233804b88d75d6d7b20da3c9f8feaab31e3859
+    with:
+      image: ghcr.io/jewzaam/timeofday-exporter
+      digest: ${{ needs.publish.outputs.digest }}
+      files: gitops/apps/weather/timeofday-exporter.yaml
+      scope: weather
+      client-id: ${{ vars.IMAGE_BUMP_CLIENT_ID }}
+    secrets:
+      private-key: ${{ secrets.IMAGE_BUMP_PRIVATE_KEY }}
