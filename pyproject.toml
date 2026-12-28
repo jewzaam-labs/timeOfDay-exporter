@@ -1,0 +1,6 @@
+# Version source only: the exporter is a single script shipped as a container image.
+[project]
+name = "timeofday-exporter"
+version = "0.1.0"
+description = "Prometheus exporter for sunrise, sunset and twilight times"
+requires-python = ">=3.11"

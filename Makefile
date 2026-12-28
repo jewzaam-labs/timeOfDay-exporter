@@ -2,7 +2,10 @@
 .PHONY: build-image push-image
 
 IMAGE_NAME ?= timeofday-exporter
-IMAGE_TAG ?= 0.1.0
+IMAGE_TAG ?= $(shell sed -n 's/^version *= *"\(.*\)"/\1/p' pyproject.toml)
+VERSION_FILE ?= src/py/timeOfDay-exporter.py
+VERSION_DIRS ?= src/py/ Dockerfile requirements.txt pyproject.toml
+-include make/version-check.mk
 REGISTRY ?= ghcr.io/jewzaam
 
 # Container builder: prefer docker, fall back to podman. Override with DOCKER=<path>.
