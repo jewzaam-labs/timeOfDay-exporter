@@ -5,7 +5,7 @@ name: image
 on:
   push:
     branches: [main]
-    paths: ['Dockerfile', 'requirements.txt', 'pyproject.toml', 'src/py/**', '.github/workflows/image.yml']
+    paths: ['Dockerfile', 'requirements.txt', 'pyproject.toml', 'src/py/**']
   merge_group:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
