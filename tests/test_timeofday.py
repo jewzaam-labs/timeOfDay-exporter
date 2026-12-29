@@ -49,6 +49,11 @@ class TestFetch(unittest.TestCase):
         tod.metrics_utility.inc.assert_called_once_with(
             "timeOfDay_error_total", {"latitude": 1, "longitude": 2})
 
+    def test_non_200_counted_with_labels(self):
+        run_once(mock.Mock(return_value=mock.Mock(status_code=500, text="")))
+        tod.metrics_utility.inc.assert_called_once_with(
+            "timeOfDay_error_total", {"latitude": 1, "longitude": 2})
+
 
 if __name__ == "__main__":
     unittest.main()

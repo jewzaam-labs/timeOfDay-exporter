@@ -1,4 +1,4 @@
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 import argparse
 import time
@@ -38,7 +38,7 @@ def do_timeOfDay(config):
             continue
 
         if response.status_code != 200 or response.text is None or response.text == '':
-            metrics_utility.inc("timeOfDay_error_total")
+            metrics_utility.inc("timeOfDay_error_total", global_labels)
         else:
             try:
                 data = json.loads(response.text)
